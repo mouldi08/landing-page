@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serene - Digital Zen Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(180deg); }
+      }
+      
+      @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(20, 184, 166, 0.3); }
+        50% { box-shadow: 0 0 40px rgba(20, 184, 166, 0.6); }
+      }
+      
+      @keyframes gradient-shift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      
+      .floating {
+        animation: float 6s ease-in-out infinite;
+      }
+      
+      .pulse-glow {
+        animation: pulse-glow 2s ease-in-out infinite;
+      }
+      
+      .gradient-bg {
+        background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569);
+        background-size: 400% 400%;
+        animation: gradient-shift 15s ease infinite;
+      }
+      
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .feature-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      
+      .text-gradient {
+        background: linear-gradient(135deg, #14b8a6, #06b6d4, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .particle {
+        position: absolute;
+        background: rgba(20, 184, 166, 0.3);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: float 8s ease-in-out infinite;
+      }
+    </style>
+    <script>
+      // Enhanced smooth scroll with offset
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            const offsetTop = target.offsetTop - 80;
+            window.scrollTo({
+              top: offsetTop,
+              behavior: "smooth"
+            });
+          });
+        });
+        
+        // Create floating particles
+        createParticles();
+        
+        // Add scroll animations
+        addScrollAnimations();
+      });
+      
+      function createParticles() {
+        const particleContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          particle.style.left = Math.random() * 100 + '%';
+          particle.style.top = Math.random() * 100 + '%';
+          particle.style.width = Math.random() * 4 + 2 + 'px';
+          particle.style.height = particle.style.width;
+          particle.style.animationDelay = Math.random() * 8 + 's';
+          particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+          particleContainer.appendChild(particle);
+        }
+      }
+      
+      function addScrollAnimations() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+            }
+          });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.feature-card').forEach(card => {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(30px)';
+          card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          observer.observe(card);
+        });
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="m-0 p-0 font-['Inter'] gradient-bg text-gray-200 relative overflow-x-hidden">
+    <!-- Floating Particles Container -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative z-10">
+      <div class="floating mb-8">
+        <div class="text-6xl mb-4">✨</div>
+      </div>
+      <h1 class="text-5xl md:text-7xl font-['Playfair_Display'] font-bold mb-6 text-white leading-tight">
+        Welcome to <span class="text-gradient">Serene</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed">
+        Discover a space where clarity meets creativity. Let Serene guide you to a digital experience that feels like a deep breath in a chaotic world.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 items-center">
+        <a
+          href="#features"
+          class="glass-effect pulse-glow text-white font-semibold px-8 py-4 rounded-xl text-lg transition-all duration-300 transform hover:scale-105 hover:bg-teal-600/20">
+          Explore Features
+        </a>
+        <a
+          href="#contact"
+          class="border border-teal-400/50 text-teal-300 font-semibold px-8 py-4 rounded-xl text-lg transition-all duration-300 hover:bg-teal-400/10 hover:border-teal-400">
+          Get Started
+        </a>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 glass-effect px-4 relative z-10">
+      <div class="max-w-6xl mx-auto text-center">
+        <div class="mb-16">
+          <h2 class="text-4xl md:text-5xl font-['Playfair_Display'] font-bold mb-6 text-white">
+            Why Choose <span class="text-gradient">Serene</span>?
+          </h2>
+          <p class="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            Crafted with intention, each feature is a quiet nod to simplicity and joy — because your digital life deserves elegance too.
+          </p>
+        </div>
+        <div class="grid gap-8 grid-cols-1 md:grid-cols-3">
+          <!-- Feature 1 -->
+          <div class="feature-card p-8 glass-effect rounded-2xl shadow-xl hover:shadow-2xl group cursor-pointer">
+            <div class="text-5xl mb-6 floating group-hover:scale-110 transition-transform duration-300">🌿</div>
+            <h3 class="text-2xl font-['Playfair_Display'] font-semibold mb-4 text-white group-hover:text-teal-300 transition-colors">
+              Minimal Design
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              No clutter, no chaos. Just beautifully structured content that lets your message breathe and your users focus on what matters.
+            </p>
+            <div class="mt-6 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+          </div>
+          
+          <!-- Feature 2 -->
+          <div class="feature-card p-8 glass-effect rounded-2xl shadow-xl hover:shadow-2xl group cursor-pointer">
+            <div class="text-5xl mb-6 floating group-hover:scale-110 transition-transform duration-300" style="animation-delay: 1s;">⚡</div>
+            <h3 class="text-2xl font-['Playfair_Display'] font-semibold mb-4 text-white group-hover:text-teal-300 transition-colors">
+              Lightning Fast
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              Feels like magic on any device. Tap, scroll, swipe — it just flows with the speed of thought and the grace of a whisper.
+            </p>
+            <div class="mt-6 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+          </div>
+          
+          <!-- Feature 3 -->
+          <div class="feature-card p-8 glass-effect rounded-2xl shadow-xl hover:shadow-2xl group cursor-pointer">
+            <div class="text-5xl mb-6 floating group-hover:scale-110 transition-transform duration-300" style="animation-delay: 2s;">🎨</div>
+            <h3 class="text-2xl font-['Playfair_Display'] font-semibold mb-4 text-white group-hover:text-teal-300 transition-colors">
+              Fully Customizable
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              Make it truly yours with ease. Colors, fonts, vibe — change it up without the headache. Your vision, our canvas.
+            </p>
+            <div class="mt-6 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl md:text-5xl font-['Playfair_Display'] font-bold mb-6 text-white">
+          Ready to Begin Your <span class="text-gradient">Journey</span>?
+        </h2>
+        <p class="text-lg text-gray-300 mb-12 max-w-2xl mx-auto">
+          Join thousands who've discovered the art of digital simplicity. Your serene experience awaits.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+          <a
+            href="#"
+            class="glass-effect pulse-glow text-white font-semibold px-10 py-4 rounded-xl text-lg transition-all duration-300 transform hover:scale-105 hover:bg-teal-600/20">
+            Start Free Trial
+          </a>
+          <a
+            href="#"
+            class="border border-teal-400/50 text-teal-300 font-semibold px-10 py-4 rounded-xl text-lg transition-all duration-300 hover:bg-teal-400/10 hover:border-teal-400">
+            View Demo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-effect border-t border-white/10 py-16 px-4 relative z-10">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+          <!-- Brand -->
+          <div class="md:col-span-2">
+            <h3 class="text-2xl font-['Playfair_Display'] font-bold text-white mb-4">
+              <span class="text-gradient">Serene</span>
+            </h3>
+            <p class="text-gray-300 mb-6 max-w-md leading-relaxed">
+              Where digital experiences meet mindful design. Creating spaces that breathe, flow, and inspire.
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors duration-300 text-2xl">🐦</a>
+              <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors duration-300 text-2xl">📘</a>
+              <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors duration-300 text-2xl">📷</a>
+              <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors duration-300 text-2xl">💼</a>
+            </div>
+          </div>
+          
+          <!-- Quick Links -->
+          <div>
+            <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+            <ul class="space-y-3">
+              <li><a href="#features" class="text-gray-300 hover:text-teal-400 transition-colors duration-300">Features</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-teal-400 transition-colors duration-300">Pricing</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-teal-400 transition-colors duration-300">Documentation</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-teal-400 transition-colors duration-300">Support</a></li>
+            </ul>
+          </div>
+          
+          <!-- Contact -->
+          <div>
+            <h4 class="text-lg font-semibold text-white mb-4">Get in Touch</h4>
+            <ul class="space-y-3">
+              <li><a href="mailto:hello@serene.com" class="text-gray-300 hover:text-teal-400 transition-colors duration-300">hello@serene.com</a></li>
+              <li><a href="tel:+1234567890" class="text-gray-300 hover:text-teal-400 transition-colors duration-300">+1 (234) 567-890</a></li>
+              <li><span class="text-gray-300">San Francisco, CA</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 text-sm mb-4 md:mb-0">
+            © 2024 Serene. All rights reserved. Crafted with 💚 and mindfulness.
+          </p>
+          <div class="flex space-x-6 text-sm">
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors duration-300">Privacy Policy</a>
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors duration-300">Terms of Service</a>
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors duration-300">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
